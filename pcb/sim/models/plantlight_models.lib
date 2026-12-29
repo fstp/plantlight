@@ -1,0 +1,87 @@
+* Plant-light controller rev 6 — SPICE models (ngspice 44)
+* All diode instances use ANODE first, CATHODE second.
+
+* --- SS34 Schottky (KTP SS32-SS320 class: 40 V, 3 A, Vf max 0.55 V @3 A) ---
+* N raised from 1.05 to 1.15 so the model gives ~0.55 V at 3 A (KTP datasheet max).
+* Cjo 450 pF is the KTP typical at 4 V; the zero-bias value is higher, so ringing is
+* still likely under-modelled.
+.model D_SS34 D(Is=8e-7 N=1.15 Rs=0.03 Cjo=450p Tt=5n Bv=40 Ibv=10u)
+
+* --- SMBJ26A unidirectional TVS: standoff 26 V, 600 W, clamp ~42 V @14 A ---
+.model D_TVS26A D(Is=1e-6 N=1.05 Rs=0.90 Bv=28.9 Ibv=1m Cjo=200p Tt=1n)
+
+* --- IRLZ44N (Infineon datasheet): Vth 1.0-2.0 V, Rds 25 mOhm @5V,
+*     Ciss 1700 pF, Coss 400 pF, Crss 150 pF, Qg 48 nC, Qgd 25 nC. ---
+.model IRLZ44N NMOS(LEVEL=1 VTO=1.7 KP=15 LAMBDA=0.005 RD=0.002 RS=0.002 CBD=400p CBS=400p)
+
+* --- 20 W LED panel: knee ~16.5 V + ~11 Ohm series (fitted to bench: 23.92 V @0.665 A
+*     and the 16.7-16.9 V low plateau; docs/measurements-and-circuit.md) ---
+* Cp = 15 nF in series with 5 Ohm damping is fitted to the bench off-state plateau
+* (16.7-16.9 V) and L3 voltage duty (63.4%); the earlier 50 pF value produced an
+* unrealistic -14.5 V ring and a 0-2 V off-state instead of the bench plateau.
+.subckt PANEL P N
+Bp P N I = { min(max((V(P,N) - 16.5)/11.0, 0), 2.0) }
+Rp P N 1Meg
+Cp P pc 15n
+Rcp pc N 5
+.ends PANEL
+
+* --- FAN3111E 1 A low-side gate driver (behavioral, E-variant pinning) ---
+* 1=VDD 2=GND 3=IN+ 4=XREF 5=OUT.  Thresholds: VIL 25-30% XREF, VIH 50-60% XREF;
+*  model uses 50% VXREF comparator; output resistance 5 Ohm (datasheet: 1.4 A pk @12 V).
+.subckt FAN3111E VDD GND INP XREF OUT
+Bcmp ctrl GND V = { u(V(INP) - 0.5*V(XREF)) }
+Rcmp ctrl GND 1Meg
+Bdrv int GND V = { V(ctrl)*V(VDD) }
+Rout int OUT 5
+Cin INP GND 2p
+Rsup VDD GND 1Meg
+.ends FAN3111E
+
+* --- Behavioral LM2596S-5.0 (fixed 5 V), 150 kHz voltage-mode PWM ---
+* 1=VIN 2=SW 3=GND 4=FB (tie to +5 V output) 5=ON/OFF (low = enabled)
+* Switch Ron 0.5 Ohm, 4 mA quiescent, 2 ms soft-start, Kp=2.5 duty/V,
+* integrator zero ~300 Hz (stable with 68 uH + 220 uF/0.1 Ohm ESR).
+.subckt LM2596_5P0_BEH VIN SW GND FB ONOFF params: ILIM=4.8
+* Behavioural LM2596S-5.0 (fixed 5 V), 150 kHz voltage-mode PWM.
+* No soft-start: the HGSEMI LM2596 has none. Cycle-by-cycle switch current limit is
+* 3.6 / 4.8 / 6.9 A min/typ/max (datasheet, VFB=0); default ILIM=4.8 A (typical).
+* Switch Ron 0.5 Ohm, Iq 4 mA. PI compensation Kp 2.5 duty/V, zero ~300 Hz with
+* anti-windup; the real internal compensation is not documented, so loop stability
+* is not proven by this model (bench-check TP7 ripple/load step).
+Bramp ramp GND V = { (time*150e3) - floor(time*150e3) }
+Rramp ramp GND 1Meg
+Bref ref GND V = { 5.0 }
+Rref ref GND 1Meg
+Berr err GND V = { V(ref) - V(FB) }
+Rerr err GND 1Meg
+Bp ep GND V = { 2.5*V(err) }
+Rp ep GND 1Meg
+Cint ei GND 10n
+Braw raw GND V = { V(ep) + V(ei) }
+Rraw raw GND 1Meg
+Bgate gate GND V = { 1 - u(V(raw)-0.95)*u(V(err)) - u(0.02-V(raw))*u(-V(err)) }
+Rgate gate GND 1Meg
+Bea GND ei I = { min(max(47.12u*V(err)*V(gate), -500u), 500u) }
+Rleak ei GND 100Meg
+Bd duty GND V = { min(max(V(raw), 0.02), 0.95) }
+Rd duty GND 1Meg
+Bctrl ctrl GND V = { V(duty) - V(ramp) }
+Rctrl ctrl GND 1Meg
+Ssw VIN sw_a ctrl GND SW_LM
+Rsh sw_a sw_b 0.001
+Bdrop sw_b SW V = { 0.5*min(V(sw_a,sw_b)/0.001, ILIM) + 20*max(V(sw_a,sw_b)/0.001 - ILIM, 0) }
+.model SW_LM SW(Ron=0.001 Roff=1e9 Vt=0 Vh=0.001)
+Iq VIN GND 4m
+.ends LM2596_5P0_BEH
+
+
+* --- Saturating L1: Sunltech SLH0704S680MTT 68 uH, DCR 0.315 Ohm, IDC 0.90 A.
+* The datasheet gives no saturation curve; this model is linear to 1.0 A and then
+* uses a 10 uH incremental inductance above the knee (hard-knee approximation).
+.subckt LIN_SAT A B params: L0=68u I1=1.0 LSAT=10u RDC=0.315
+Bphi 0 phi I = { V(A,mid) }
+Cphi phi 0 1
+Bcur A mid I = { V(phi)/L0 + max(abs(V(phi)) - L0*I1, 0)*sgn(V(phi))*(1/LSAT - 1/L0) }
+Rdc mid B {RDC}
+.ends LIN_SAT

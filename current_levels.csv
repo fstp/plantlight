@@ -1,0 +1,6 @@
+date,level,current_a,notes
+2026-12-23,1,0.6648,OWON XDM1241 DCI auto 5 A range 10 A socket in series with LED+; LED panel loaded; full brightness
+2026-12-23,2,0.5468,one minus step from full
+2026-12-23,3,0.4085,two minus steps
+2026-12-23,4,0.2735,three minus steps
+2026-12-23,5,0.1432,four minus steps; minimum; further minus press read the same

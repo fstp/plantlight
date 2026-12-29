@@ -1,0 +1,37 @@
+* Plant-light rev 6 — 24 V hot-plug inrush and F1 I^2t check
+* F1 = Bel Fuse 0685T3000-01 (C1T 3 A slow-blow, 1206, 63 V), nominal melting I2t 1.64 A2s;
+* Rfuse 0.05 Ohm is its nominal cold resistance. Sweep Rsrc 0.10 to 2.00 Ohm.
+.include models/plantlight_models.lib
+.param RSRC=0.3
+Vad vadapt 0 PWL(0 0 10u 24)
+Lsrc vadapt vin_l 1u
+Rsrc vin_l vin_f {RSRC}
+Rfuse vin_f vin_f2 0.05
+* 1 mOhm current shunt in series with D5
+Rsh vin_f2 d5a 0.001
+D5 d5a v24 D_SS34
+D6 0 v24 D_TVS26A
+C1 v24 n_c1 100u
+Rc1 n_c1 0 0.24
+C6 v24 n_c6 470u
+Rc6 n_c6 0 0.078
+C2 v24 0 100n
+C7 v24 0 1u
+* downstream load ~0.35 A steady (buck + gate driver input) after caps charge
+Iload v24 0 PWL(0 0 2m 0.35)
+* I^2 t integrator: V(it2) = integral of (I(D5))^2 dt  (A^2 s), C=1 F
+Bint 0 it2 I = { (V(vin_f2,d5a)/0.001)*(V(vin_f2,d5a)/0.001) }
+Cit2 it2 0 1
+Rit2 it2 0 1G
+.tran 2u 8m uic
+.control
+run
+let id5 = v(vin_f2,d5a)*1000
+meas tran ipk max id5 from=0 to=1m
+meas tran i2t find v(it2) at=1m
+meas tran i2t5 find v(it2) at=5m
+meas tran v24_end find v(v24) at=5m
+meas tran v24_min min v(v24) from=0.2m to=5m
+print ipk i2t i2t5 v24_end v24_min
+.endc
+.end

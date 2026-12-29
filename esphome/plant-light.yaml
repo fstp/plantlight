@@ -1,0 +1,90 @@
+esphome:
+  name: plant-light
+  friendly_name: Plant Light
+  comment: "SENCHIKER 20 W 24 V plant light dimmer, ESP32-C3 SuperMini, GPIO4"
+
+esp32:
+  variant: esp32c3
+  flash_size: 4MB
+  framework:
+    type: esp-idf
+
+logger:
+  level: INFO
+
+api:
+  encryption:
+    key: !secret api_encryption_key
+
+ota:
+  - platform: esphome
+    password: !secret ota_password
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  fast_connect: true
+  power_save_mode: none
+  ap:
+    ssid: "plant-light-fallback"
+    password: !secret plant_light_ap_password
+
+captive_portal:
+
+output:
+  - platform: ledc
+    id: plant_pwm
+    pin: GPIO4
+    frequency: 24870Hz
+
+light:
+  - platform: monochromatic
+    id: plant_light
+    name: "Plant Light"
+    icon: "mdi:led-strip-variant"
+    output: plant_pwm
+    gamma_correct: 2.2
+    default_transition_length: 1s
+    # Safety: the pin-12 node is active-high (high = light on). Never restore a
+    # previous on-state after a power cut or reboot; Home Assistant turns it on.
+    restore_mode: ALWAYS_OFF
+
+# 0.42" 72x40 SSD1306 OLED on the SuperMini OLED module: SDA = GPIO5, SCL = GPIO6
+# (the panel is wired to GPIO5/6, not the C3 default I2C pins; address 0x3C).
+i2c:
+  sda: GPIO5
+  scl: GPIO6
+  frequency: 400kHz
+
+font:
+  - file: "gfonts://Roboto@Medium"
+    id: oled_font
+    size: 9
+
+display:
+  - platform: ssd1306_i2c
+    model: "SSD1306 72x40"
+    address: 0x3C
+    id: plant_oled
+    update_interval: 2s
+    # rotation: if the text is upside down when the box is upright, set 180.
+    lambda: |-
+      const bool wifi_ok = wifi::global_wifi_component->is_connected();
+      const auto &lv = id(plant_light).current_values;
+      const float level = lv.get_state() * lv.get_brightness();   // 0..1 effective (HA slider)
+      const float dim = level * 100.0f;
+      const float duty = powf(level, 2.2f) * 100.0f;               // PWM duty after gamma 2.2
+      it.printf(0, 0, id(oled_font), "WiFi %s", wifi_ok ? "OK" : "--");
+      it.printf(0, 13, id(oled_font), "Dim  %2.0f%%", dim);
+      it.printf(0, 26, id(oled_font), "PWM  %2.0f%%", duty);
+
+sensor:
+  - platform: wifi_signal
+    name: "Plant Light WiFi Signal"
+    update_interval: 60s
+    entity_category: diagnostic
+
+button:
+  - platform: restart
+    name: "Plant Light Restart"
+    entity_category: diagnostic

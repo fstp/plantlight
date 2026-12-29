@@ -1,0 +1,15 @@
+[project]
+name = "plantlight"
+version = "0.1.0"
+description = "Reverse-engineering the LED plant-light controller for an ESP32 PWM replacement"
+requires-python = ">=3.12"
+dependencies = [
+    # Owon VDS1022(I) scope API. Pinned to the upstream commit of the improved fork that is
+    # cloned on burken (~/github/OWON-VDS1022). A URL rather than a path so the lock resolves
+    # on the server mirror too.
+    "vds1022 @ git+https://github.com/florentbr/OWON-VDS1022.git@4c67805713906c20b4414b4225fd293adea4cb05#subdirectory=api/python",
+]
+
+[tool.uv]
+# One environment, same on both machines. The measurement analysis scripts themselves stay
+# stdlib-only, so they also run under a plain `python3` with no sync.

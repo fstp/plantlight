@@ -1,0 +1,51 @@
+* Plant-light controller rev 6 — gate-drive + LED panel PWM stage
+* Behavioural FAN3111E (E-variant), IRLZ44N + Cgs/Cgd, 20 W panel model (470 nF fitted
+* to bench off-state decay), SS34 flyback. Input path included: 24 V via 0.3 Ohm +
+* 1 uH + 50 mOhm fuse (Bel C1T 3A), D5 SS34, C1 100 uF + C6 470 uF (their ESRs).
+.include models/plantlight_models.lib
+.param RSRC=0.3
+Vad vadapt 0 PWL(0 0 50u 24)
+Lsrc vadapt vin_src 1u
+Rsrc vin_src vin_f {RSRC}
+Rfuse vin_f vin_f2 0.05
+D5 vin_f2 v24 D_SS34
+C1 v24 n_c1 100u
+Rc1 n_c1 0 0.24
+C6 v24 n_c6 470u
+Rc6 n_c6 0 0.078
+C2 v24 0 100n
+C7 v24 0 1u
+V5 v5 0 5
+V33 v33 0 3.3
+C5 v5 0 10u
+* GPIO4 -> R1 33 -> IN+ (R5 10k pulldown)
+Vgpio gpio_src 0 __GPIO_SRC__
+Rg gpio_src gpio 25
+R1 gpio gate_in 33
+R5 gate_in 0 10k
+XU2 v5 0 gate_in v33 gate_drv FAN3111E
+Vsense6 gate_drv r6in 0
+R6 r6in gate 4.7
+R2 gate 0 10k
+* Q1 IRLZ44N with gate-charge capacitors (Cgs 1.55 nF, Cgd 1.04 nF ~ Qgd 25 nC)
+M1 drain gate qsrc qsrc IRLZ44N
+Vqs qsrc 0 0
+Cgs gate 0 1.55n
+Cgd gate drain 1.04n
+Dbody 0 drain DBODY
+.model DBODY D(Is=1e-10 N=1.2 Rs=0.02)
+* Panel via 2 uH cabling, flyback D2 across panel (board side)
+Lw1 v24 panelp 1u
+Xpanel panelp paneln PANEL
+Vlsense paneln pn_s 0
+Lw2 pn_s drain 1u
+D2 drain v24 D_SS34
+* DNP snubber R4 10 + C9 1n from LED_N to GND (RSNUB=1e12 = not fitted)
+Csn drain sn 1n
+Rsn sn 0 __RSNUB__
+.tran 20n 2500u uic
+.control
+run
+wrdata /tmp/driver_out.csv v(gate) v(drain) v(gate_drv) v(gate_in) i(Vqs) i(Vlsense) i(Vsense6) v(v24) v(panelp,paneln)
+.endc
+.end

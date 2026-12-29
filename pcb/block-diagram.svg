@@ -1,0 +1,284 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1204" viewBox="0 0 1600 1204">
+<rect width="1600" height="1204" fill="#020617"/>
+<defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="0.5"/></pattern></defs>
+<rect width="1600" height="1204" fill="url(#grid)" opacity="0.55"/>
+<circle cx="46" cy="43" r="5" fill="#34d399"><animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/></circle>
+<text x="62" y="49" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="24" fill="#e2e8f0" text-anchor="start" font-weight="bold">PLANT-LIGHT CONTROLLER — ESP32-C3 CUSTOM PCB</text>
+<text x="62" y="74" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="10.5" fill="#94a3b8" text-anchor="start">rev 5 · 4 layers · 84 × 42 mm · 46 footprints · 29 nets · ERC 0/0 · DRC 0 errors / 0 unconnected · replaces the stock control box</text>
+<line x1="40" y1="92" x2="1560" y2="92" stroke="#1e293b" stroke-width="1"/>
+<rect x="40" y="104" width="600" height="240" rx="12" fill="rgba(2,6,23,0.55)" stroke="#fbbf24" stroke-width="1.2" stroke-dasharray="8,4"/>
+<text x="54" y="128" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="12.5" fill="#fbbf24" text-anchor="start" font-weight="bold" letter-spacing="1.0">24 V INPUT &amp; PROTECTION</text>
+<rect x="56" y="146" width="150" height="56" rx="6" fill="#0f172a" stroke="#fbbf24" stroke-width="1.4"/>
+<rect x="56" y="146" width="150" height="56" rx="6" fill="rgba(120,53,15,0.30)" stroke="#fbbf24" stroke-width="0"/>
+<text x="64" y="162.5" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="11.5" fill="#fbbf24" text-anchor="start" font-weight="bold">J1 · KF301-2P</text>
+<text x="64" y="175.8" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.3" fill="#e2e8f0" text-anchor="start">24 V DC in</text>
+<text x="64" y="188.10000000000002" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.3" fill="#e2e8f0" text-anchor="start">left edge</text>
+<path d="M206,174 L228.0,174.0" fill="none" stroke="#fbbf24" stroke-width="1.6"/>
+<polygon points="236.0,174.0 228.0,177.6 228.0,170.4" fill="#fbbf24"/>
+<rect x="236" y="146" width="160" height="56" rx="6" fill="#0f172a" stroke="#fbbf24" stroke-width="1.4"/>
+<rect x="236" y="146" width="160" height="56" rx="6" fill="rgba(120,53,15,0.30)" stroke="#fbbf24" stroke-width="0"/>
+<text x="244" y="162.5" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="11.5" fill="#fbbf24" text-anchor="start" font-weight="bold">F1 · 1.5 A fuse</text>
+<text x="244" y="175.8" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.3" fill="#e2e8f0" text-anchor="start">Bel 0685T1500-01</text>
+<text x="244" y="188.10000000000002" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.3" fill="#e2e8f0" text-anchor="start">slow-blow 1206</text>
+<path d="M396,174 L418.0,174.0" fill="none" stroke="#fbbf24" stroke-width="1.6"/>
+<polygon points="426.0,174.0 418.0,177.6 418.0,170.4" fill="#fbbf24"/>
+<rect x="426" y="146" width="176" height="56" rx="6" fill="#0f172a" stroke="#fbbf24" stroke-width="1.4"/>
+<rect x="426" y="146" width="176" height="56" rx="6" fill="rgba(120,53,15,0.30)" stroke="#fbbf24" stroke-width="0"/>
+<text x="434" y="162.5" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="11.5" fill="#fbbf24" text-anchor="start" font-weight="bold">D5 · SS34</text>
+<text x="434" y="175.8" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.3" fill="#e2e8f0" text-anchor="start">series diode</text>
+<text x="434" y="188.10000000000002" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.3" fill="#e2e8f0" text-anchor="start">reverse-polarity</text>
+<rect x="56" y="220" width="546" height="46" rx="6" fill="#0f172a" stroke="#fbbf24" stroke-width="1.4"/>
+<rect x="56" y="220" width="546" height="46" rx="6" fill="rgba(120,53,15,0.30)" stroke="#fbbf24" stroke-width="0"/>
+<text x="62" y="235" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="10" fill="#fbbf24" text-anchor="start" font-weight="bold">D6 SMBJ26A TVS · C1 100 µF 35 V · C2 100 nF</text>
+<text x="62" y="248" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9" fill="#e2e8f0" text-anchor="start">all across +24V ↔ GND</text>
+<path d="M514,202 L514.0,208.0" fill="none" stroke="#fbbf24" stroke-width="1.6" stroke-dasharray="5,4"/>
+<polygon points="514.0,216.0 510.4,208.0 517.6,208.0" fill="#fbbf24"/>
+<text x="56" y="292" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.5" fill="#e2e8f0" text-anchor="start">→ +24V rail: feeds U1 VIN (buck) and J2.1 (LED+ panel anode)</text>
+<text x="56" y="308" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.5" fill="#94a3b8" text-anchor="start">→ In2.Cu solid +24V plane (2878 mm²) distributes the rail</text>
+<text x="56" y="324" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.5" fill="#94a3b8" text-anchor="start">→ F1 + D5 + TVS protect the whole board; fuse is the only series part</text>
+<path d="M602,174 L720.0,174.0" fill="none" stroke="#fbbf24" stroke-width="1.6"/>
+<polygon points="728.0,174.0 720.0,177.6 720.0,170.4" fill="#fbbf24"/>
+<text x="665" y="166" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8.5" fill="#fbbf24" text-anchor="middle">+24V</text>
+<rect x="680" y="104" width="460" height="240" rx="12" fill="rgba(2,6,23,0.55)" stroke="#34d399" stroke-width="1.2" stroke-dasharray="8,4"/>
+<text x="694" y="128" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="12.5" fill="#34d399" text-anchor="start" font-weight="bold" letter-spacing="1.0">5 V BUCK SUPPLY</text>
+<rect x="696" y="142" width="168" height="92" rx="6" fill="#0f172a" stroke="#34d399" stroke-width="1.4"/>
+<rect x="696" y="142" width="168" height="92" rx="6" fill="rgba(6,78,59,0.30)" stroke="#34d399" stroke-width="0"/>
+<text x="704" y="158" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="11" fill="#34d399" text-anchor="start" font-weight="bold">U1 · LM2596S-5</text>
+<text x="704" y="171" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9" fill="#e2e8f0" text-anchor="start">TO-263-5 buck, 40 V max</text>
+<text x="704" y="183" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9" fill="#e2e8f0" text-anchor="start">VIN ← +24V</text>
+<text x="704" y="195" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9" fill="#e2e8f0" text-anchor="start">ON/OFF → GND</text>
+<text x="704" y="207" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9" fill="#e2e8f0" text-anchor="start">FB ← +5V_BUCK</text>
+<path d="M864,176 L876.0,176.0" fill="none" stroke="#34d399" stroke-width="1.6"/>
+<polygon points="884.0,176.0 876.0,179.6 876.0,172.4" fill="#34d399"/>
+<text x="874" y="168" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8" fill="#34d399" text-anchor="middle">SW</text>
+<rect x="884" y="142" width="122" height="92" rx="6" fill="#0f172a" stroke="#34d399" stroke-width="1.4"/>
+<rect x="884" y="142" width="122" height="92" rx="6" fill="rgba(6,78,59,0.30)" stroke="#34d399" stroke-width="0"/>
+<text x="892" y="158" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="11" fill="#34d399" text-anchor="start" font-weight="bold">L1 · 68 µH</text>
+<text x="892" y="170.6" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8.6" fill="#e2e8f0" text-anchor="start">Bourns</text>
+<text x="892" y="182.2" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8.6" fill="#e2e8f0" text-anchor="start">SRR0745A-680M</text>
+<text x="892" y="193.79999999999998" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8.6" fill="#e2e8f0" text-anchor="start">Isat 0.96 A</text>
+<text x="892" y="205.39999999999998" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8.6" fill="#e2e8f0" text-anchor="start">DCR 0.30 Ω</text>
+<path d="M1006,176 L1016.0,176.0" fill="none" stroke="#34d399" stroke-width="1.6"/>
+<polygon points="1024.0,176.0 1016.0,179.6 1016.0,172.4" fill="#34d399"/>
+<rect x="1024" y="142" width="100" height="92" rx="6" fill="#0f172a" stroke="#34d399" stroke-width="1.4"/>
+<rect x="1024" y="142" width="100" height="92" rx="6" fill="rgba(6,78,59,0.30)" stroke="#34d399" stroke-width="0"/>
+<text x="1032" y="157.5" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="10.5" fill="#34d399" text-anchor="start" font-weight="bold">C3 · 220 µF</text>
+<text x="1032" y="170.5" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9" fill="#e2e8f0" text-anchor="start">C4 100 nF</text>
+<text x="1032" y="182.5" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9" fill="#e2e8f0" text-anchor="start">+5V_BUCK</text>
+<rect x="696" y="246" width="168" height="44" rx="6" fill="#0f172a" stroke="#34d399" stroke-width="1.4"/>
+<rect x="696" y="246" width="168" height="44" rx="6" fill="rgba(6,78,59,0.30)" stroke="#34d399" stroke-width="0"/>
+<text x="702" y="261" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="10" fill="#34d399" text-anchor="start" font-weight="bold">D1 · SS34 catch</text>
+<text x="702" y="273.8" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8.8" fill="#e2e8f0" text-anchor="start">SW node → GND</text>
+<path d="M742,234 L742.0,238.0" fill="none" stroke="#34d399" stroke-width="1.6"/>
+<polygon points="742.0,246.0 738.4,238.0 745.6,238.0" fill="#34d399"/>
+<text x="884" y="260" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9" fill="#94a3b8" text-anchor="start">Hot loop compact: C1/C2 at U1 VIN,</text>
+<text x="884" y="274" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9" fill="#94a3b8" text-anchor="start">D1.1 5.3 mm &amp; L1.1 5.2 mm from U1.SW</text>
+<text x="696" y="312" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.5" fill="#e2e8f0" text-anchor="start">Output +5V_BUCK: feeds U2 VDD, D3 (module OR-ing) and TP7</text>
+<text x="696" y="328" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.3" fill="#94a3b8" text-anchor="start">L1 sized for the ESP32 only: peak inductor current &lt; 0.6 A</text>
+<path d="M1124,174 L1216.0,174.0" fill="none" stroke="#34d399" stroke-width="1.6"/>
+<polygon points="1224.0,174.0 1216.0,177.6 1216.0,170.4" fill="#34d399"/>
+<text x="1174" y="166" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8.2" fill="#34d399" text-anchor="middle">+5V_BUCK</text>
+<rect x="1210" y="104" width="350" height="240" rx="12" fill="rgba(2,6,23,0.55)" stroke="#34d399" stroke-width="1.2" stroke-dasharray="8,4"/>
+<text x="1224" y="128" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="12.5" fill="#34d399" text-anchor="start" font-weight="bold" letter-spacing="1.0">5 V ROUTING &amp; MODULE FEED</text>
+<rect x="1226" y="138" width="318" height="42" rx="6" fill="#0f172a" stroke="#34d399" stroke-width="1.4"/>
+<rect x="1226" y="138" width="318" height="42" rx="6" fill="rgba(6,78,59,0.30)" stroke="#34d399" stroke-width="0"/>
+<text x="1232" y="152.8" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.8" fill="#34d399" text-anchor="start" font-weight="bold">D3 · SS34 OR-ing</text>
+<text x="1232" y="165.20000000000002" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8.4" fill="#e2e8f0" text-anchor="start">+5V_BUCK → +5V_MOD</text>
+<path d="M1385,180 L1385.0,182.0" fill="none" stroke="#34d399" stroke-width="1.6"/>
+<polygon points="1385.0,190.0 1381.4,182.0 1388.6,182.0" fill="#34d399"/>
+<rect x="1226" y="190" width="318" height="38" rx="6" fill="#0f172a" stroke="#34d399" stroke-width="1.4"/>
+<rect x="1226" y="190" width="318" height="38" rx="6" fill="rgba(6,78,59,0.30)" stroke="#34d399" stroke-width="0"/>
+<text x="1232" y="204.6" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.6" fill="#34d399" text-anchor="start" font-weight="bold">C5 · 10 µF 25 V</text>
+<text x="1232" y="217.0" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8.4" fill="#e2e8f0" text-anchor="start">on +5V_MOD</text>
+<path d="M1385,228 L1385.0,230.0" fill="none" stroke="#34d399" stroke-width="1.6"/>
+<polygon points="1385.0,238.0 1381.4,230.0 1388.6,230.0" fill="#34d399"/>
+<rect x="1226" y="238" width="318" height="48" rx="6" fill="#0f172a" stroke="#34d399" stroke-width="1.4"/>
+<rect x="1226" y="238" width="318" height="48" rx="6" fill="rgba(6,78,59,0.30)" stroke="#34d399" stroke-width="0"/>
+<text x="1232" y="253" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="10" fill="#34d399" text-anchor="start" font-weight="bold">J6 · 2-pin jumper</text>
+<text x="1232" y="265.6" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8.6" fill="#e2e8f0" text-anchor="start">fit = 24 V operation · REMOVE before USB-C</text>
+<path d="M1385,286 L1385.0,288.0" fill="none" stroke="#34d399" stroke-width="1.6"/>
+<polygon points="1385.0,296.0 1381.4,288.0 1388.6,288.0" fill="#34d399"/>
+<rect x="1226" y="296" width="318" height="40" rx="6" fill="#0f172a" stroke="#34d399" stroke-width="1.4"/>
+<rect x="1226" y="296" width="318" height="40" rx="6" fill="rgba(6,78,59,0.30)" stroke="#34d399" stroke-width="0"/>
+<text x="1232" y="310.4" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.4" fill="#34d399" text-anchor="start" font-weight="bold">C8 · 100 nF → +5V_MODULE → J3.1</text>
+<text x="1232" y="322.59999999999997" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8.2" fill="#e2e8f0" text-anchor="start">at the SuperMini 5V pin</text>
+<path d="M1385,336 L1385,362 L300,362 L300.0,412.0" fill="none" stroke="#22d3ee" stroke-width="1.6"/>
+<polygon points="300.0,420.0 296.4,412.0 303.6,412.0" fill="#22d3ee"/>
+<text x="830" y="356" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8.5" fill="#22d3ee" text-anchor="middle">+5V_MODULE  →  J3.1 (SuperMini 5V)</text>
+<rect x="40" y="380" width="600" height="300" rx="12" fill="rgba(2,6,23,0.55)" stroke="#22d3ee" stroke-width="1.2" stroke-dasharray="8,4"/>
+<text x="54" y="404" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="12.5" fill="#22d3ee" text-anchor="start" font-weight="bold" letter-spacing="1.0">ESP32-C3 SuperMini MODULE (socketed)</text>
+<rect x="56" y="424" width="280" height="160" rx="6" fill="#0f172a" stroke="#22d3ee" stroke-width="1.4"/>
+<rect x="56" y="424" width="280" height="160" rx="6" fill="rgba(8,51,68,0.35)" stroke="#22d3ee" stroke-width="0"/>
+<text x="64" y="440.5" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="11.5" fill="#22d3ee" text-anchor="start" font-weight="bold">ESP32-C3 SuperMini</text>
+<text x="64" y="453.7" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.2" fill="#e2e8f0" text-anchor="start">RISC-V · Wi-Fi / BLE · 3.3 V logic</text>
+<text x="64" y="465.9" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.2" fill="#e2e8f0" text-anchor="start">J3.1  5V  ← +5V_MODULE (via J6)</text>
+<text x="64" y="478.09999999999997" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.2" fill="#e2e8f0" text-anchor="start">J3.2  GND · J3.3  +3V3</text>
+<text x="64" y="490.29999999999995" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.2" fill="#e2e8f0" text-anchor="start">J3.4  GPIO4 → LEDC PWM out</text>
+<text x="64" y="502.49999999999994" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.2" fill="#e2e8f0" text-anchor="start">J3.5  GPIO3 · J3.7  GPIO1</text>
+<text x="64" y="514.6999999999999" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.2" fill="#e2e8f0" text-anchor="start">J3.8  GPIO0 · J4.6  GPIO10</text>
+<text x="64" y="526.9" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.2" fill="#e2e8f0" text-anchor="start">USB-C connector at top edge</text>
+<rect x="352" y="424" width="272" height="46" rx="6" fill="#0f172a" stroke="#22d3ee" stroke-width="1.4"/>
+<rect x="352" y="424" width="272" height="46" rx="6" fill="rgba(8,51,68,0.35)" stroke="#22d3ee" stroke-width="0"/>
+<text x="358" y="439" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="10" fill="#22d3ee" text-anchor="start" font-weight="bold">GPIO4 · 24.87 kHz LEDC PWM</text>
+<text x="358" y="451.8" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8.8" fill="#e2e8f0" text-anchor="start">→ gate driver IN+ (R1 33 Ω)</text>
+<rect x="352" y="480" width="272" height="58" rx="6" fill="#0f172a" stroke="#22d3ee" stroke-width="1.4"/>
+<rect x="352" y="480" width="272" height="58" rx="6" fill="rgba(8,51,68,0.35)" stroke="#22d3ee" stroke-width="0"/>
+<text x="358" y="495" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="10" fill="#22d3ee" text-anchor="start" font-weight="bold">J5 · 1×6 expansion header</text>
+<text x="358" y="507.8" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8.8" fill="#e2e8f0" text-anchor="start">+3V3 · GPIO0 · GPIO1</text>
+<text x="358" y="519.6" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8.8" fill="#e2e8f0" text-anchor="start">GPIO3 · GPIO10 · GND</text>
+<rect x="352" y="548" width="272" height="36" rx="6" fill="#0f172a" stroke="#22d3ee" stroke-width="1.4"/>
+<rect x="352" y="548" width="272" height="36" rx="6" fill="rgba(8,51,68,0.35)" stroke="#22d3ee" stroke-width="0"/>
+<text x="358" y="562.6" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.6" fill="#22d3ee" text-anchor="start" font-weight="bold">R3 1 kΩ + D4 green</text>
+<text x="358" y="574.8000000000001" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8.2" fill="#e2e8f0" text-anchor="start">+3V3 power indicator LED</text>
+<path d="M336,447 L344.0,447.0" fill="none" stroke="#22d3ee" stroke-width="1.6"/>
+<polygon points="352.0,447.0 344.0,450.6 344.0,443.4" fill="#22d3ee"/>
+<path d="M624,447 L688.0,447.0" fill="none" stroke="#22d3ee" stroke-width="1.6"/>
+<polygon points="696.0,447.0 688.0,450.6 688.0,443.4" fill="#22d3ee"/>
+<text x="660" y="440" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8.2" fill="#22d3ee" text-anchor="middle">GPIO4</text>
+<text x="56" y="606" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.3" fill="#e2e8f0" text-anchor="start">Socket J3/J4: 2× 1×8 female headers · rows 15.24 mm · module 22.52 × 18 mm · pin 1 y=7 · USB up</text>
+<text x="56" y="622" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.3" fill="#e2e8f0" text-anchor="start">Antenna keep-out: x 50.5–65.8 blocks pours+tracks+vias · x 65.8–69.0 pour-only</text>
+<text x="56" y="638" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.3" fill="#94a3b8" text-anchor="start">Used pins: J3.1 5V_MODULE · J3.2 GND · J3.3 +3V3 · J3.4 GPIO4 · J3.5 GPIO3 · J3.7 GPIO1 · J3.8 GPIO0 · J4.6 GPIO10</text>
+<text x="56" y="656" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.3" fill="#94a3b8" text-anchor="start">All other socket pins no-connect (GPIO2 / 5–9 / 20–21 strapping, UART) · 3.3 V logic, not 5 V tolerant</text>
+<rect x="680" y="380" width="480" height="300" rx="12" fill="rgba(2,6,23,0.55)" stroke="#a78bfa" stroke-width="1.2" stroke-dasharray="8,4"/>
+<text x="694" y="404" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="12.5" fill="#a78bfa" text-anchor="start" font-weight="bold" letter-spacing="1.0">GATE DRIVER — U2 FAN3111E</text>
+<rect x="696" y="424" width="92" height="52" rx="6" fill="#0f172a" stroke="#a78bfa" stroke-width="1.4"/>
+<rect x="696" y="424" width="92" height="52" rx="6" fill="rgba(76,29,149,0.30)" stroke="#a78bfa" stroke-width="0"/>
+<text x="704" y="439.5" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="10.5" fill="#a78bfa" text-anchor="start" font-weight="bold">R1 · 33 Ω</text>
+<text x="704" y="452.1" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8.6" fill="#e2e8f0" text-anchor="start">GPIO4 series</text>
+<path d="M788,450 L896.0,450.0" fill="none" stroke="#a78bfa" stroke-width="1.6"/>
+<polygon points="904.0,450.0 896.0,453.6 896.0,446.4" fill="#a78bfa"/>
+<circle cx="846" cy="450" r="3.2" fill="#a78bfa"/>
+<text x="846" y="442" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8" fill="#a78bfa" text-anchor="middle">GATE_IN</text>
+<path d="M846,450 L846.0,478.0" fill="none" stroke="#a78bfa" stroke-width="1.3"/>
+<polygon points="846.0,486.0 842.4,478.0 849.6,478.0" fill="#a78bfa"/>
+<rect x="796" y="486" width="100" height="40" rx="6" fill="#0f172a" stroke="#a78bfa" stroke-width="1.4"/>
+<rect x="796" y="486" width="100" height="40" rx="6" fill="rgba(76,29,149,0.30)" stroke="#a78bfa" stroke-width="0"/>
+<text x="802" y="500.6" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.6" fill="#a78bfa" text-anchor="start" font-weight="bold">R5 · 10 kΩ</text>
+<text x="802" y="512.8" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8.2" fill="#e2e8f0" text-anchor="start">GATE_IN ↓ GND</text>
+<rect x="904" y="424" width="172" height="118" rx="6" fill="#0f172a" stroke="#a78bfa" stroke-width="1.4"/>
+<rect x="904" y="424" width="172" height="118" rx="6" fill="rgba(76,29,149,0.30)" stroke="#a78bfa" stroke-width="0"/>
+<text x="912" y="440.5" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="11.5" fill="#a78bfa" text-anchor="start" font-weight="bold">U2 · FAN3111E</text>
+<text x="912" y="453.5" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9" fill="#e2e8f0" text-anchor="start">SOT-23-5 · 1 A low-side driver</text>
+<text x="912" y="465.5" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9" fill="#e2e8f0" text-anchor="start">3 IN+ ← GATE_IN</text>
+<text x="912" y="477.5" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9" fill="#e2e8f0" text-anchor="start">5 OUT → GATE_DRV</text>
+<text x="912" y="489.5" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9" fill="#e2e8f0" text-anchor="start">1 VDD ← +5V_BUCK</text>
+<text x="912" y="501.5" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9" fill="#e2e8f0" text-anchor="start">4 XREF ← +3V3</text>
+<text x="912" y="513.5" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9" fill="#e2e8f0" text-anchor="start">2 GND → In1.Cu plane</text>
+<rect x="1084" y="438" width="70" height="46" rx="6" fill="#0f172a" stroke="#a78bfa" stroke-width="1.4"/>
+<rect x="1084" y="438" width="70" height="46" rx="6" fill="rgba(76,29,149,0.30)" stroke="#a78bfa" stroke-width="0"/>
+<text x="1090" y="452.4" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.4" fill="#a78bfa" text-anchor="start" font-weight="bold">R6 · 4.7 Ω</text>
+<text x="1090" y="464.59999999999997" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8.2" fill="#e2e8f0" text-anchor="start">gate series</text>
+<path d="M1076,461 L1076.0,461.0" fill="none" stroke="#a78bfa" stroke-width="1.6"/>
+<polygon points="1084.0,461.0 1076.0,464.6 1076.0,457.4" fill="#a78bfa"/>
+<path d="M1154,461 L1208.0,461.0" fill="none" stroke="#a78bfa" stroke-width="1.6"/>
+<polygon points="1216.0,461.0 1208.0,464.6 1208.0,457.4" fill="#a78bfa"/>
+<text x="1184" y="454" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8.2" fill="#a78bfa" text-anchor="middle">GATE</text>
+<rect x="696" y="552" width="172" height="46" rx="6" fill="#0f172a" stroke="#a78bfa" stroke-width="1.4"/>
+<rect x="696" y="552" width="172" height="46" rx="6" fill="rgba(76,29,149,0.30)" stroke="#a78bfa" stroke-width="0"/>
+<text x="702" y="566.6" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.6" fill="#a78bfa" text-anchor="start" font-weight="bold">C12 · 100 nF</text>
+<text x="702" y="579.0" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8.4" fill="#e2e8f0" text-anchor="start">U2.4 XREF decoupling</text>
+<rect x="904" y="552" width="172" height="46" rx="6" fill="#0f172a" stroke="#a78bfa" stroke-width="1.4"/>
+<rect x="904" y="552" width="172" height="46" rx="6" fill="rgba(76,29,149,0.30)" stroke="#a78bfa" stroke-width="0"/>
+<text x="910" y="566.6" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.6" fill="#a78bfa" text-anchor="start" font-weight="bold">C10 100 nF + C11 1 µF</text>
+<text x="910" y="579.0" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8.4" fill="#e2e8f0" text-anchor="start">U2.1 VDD decoupling</text>
+<path d="M990,552 L990.0,550.0" fill="none" stroke="#a78bfa" stroke-width="1.3"/>
+<polygon points="990.0,542.0 993.6,550.0 986.4,550.0" fill="#a78bfa"/>
+<text x="696" y="622" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.2" fill="#e2e8f0" text-anchor="start">XREF = +3V3 → thresholds 25–60 %: low ≤0.99 V, high ≥1.98 V (3.3 V GPIO margin)</text>
+<text x="696" y="638" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.2" fill="#94a3b8" text-anchor="start">Output ~5 V, 1.4 A peak; internal 100 kΩ pulldowns; out held low while VDD ramps</text>
+<text x="696" y="654" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.2" fill="#94a3b8" text-anchor="start">R5 holds GATE_IN low while GPIO4 is high-Z at reset → Q1 off at power-up</text>
+<rect x="1200" y="380" width="360" height="300" rx="12" fill="rgba(2,6,23,0.55)" stroke="#fb7185" stroke-width="1.2" stroke-dasharray="8,4"/>
+<text x="1214" y="404" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="12.5" fill="#fb7185" text-anchor="start" font-weight="bold" letter-spacing="1.0">LED POWER SWITCH — Q1</text>
+<rect x="1216" y="424" width="200" height="122" rx="6" fill="#0f172a" stroke="#fb7185" stroke-width="1.4"/>
+<rect x="1216" y="424" width="200" height="122" rx="6" fill="rgba(136,19,55,0.30)" stroke="#fb7185" stroke-width="0"/>
+<text x="1224" y="440.5" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="11.5" fill="#fb7185" text-anchor="start" font-weight="bold">Q1 · IRLZ44N</text>
+<text x="1224" y="453.3" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8.8" fill="#e2e8f0" text-anchor="start">TO-220-3 vertical N-MOSFET</text>
+<text x="1224" y="465.1" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8.8" fill="#e2e8f0" text-anchor="start">55 V · 47 A · logic-level</text>
+<text x="1224" y="476.90000000000003" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8.8" fill="#e2e8f0" text-anchor="start">Vgs(th) 1–2 V · Rds(on) ≤25 mΩ @5 V</text>
+<text x="1224" y="488.70000000000005" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8.8" fill="#e2e8f0" text-anchor="start">Qg 48 nC · Ciss 1700 pF</text>
+<text x="1224" y="500.50000000000006" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8.8" fill="#e2e8f0" text-anchor="start">1 G · 2 D (tab) · 3 S</text>
+<rect x="1216" y="558" width="122" height="42" rx="6" fill="#0f172a" stroke="#fb7185" stroke-width="1.4"/>
+<rect x="1216" y="558" width="122" height="42" rx="6" fill="rgba(136,19,55,0.30)" stroke="#fb7185" stroke-width="0"/>
+<text x="1222" y="572.6" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.6" fill="#fb7185" text-anchor="start" font-weight="bold">R2 · 10 kΩ</text>
+<text x="1222" y="584.8000000000001" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8.2" fill="#e2e8f0" text-anchor="start">gate ↓ GND</text>
+<path d="M1277,558 L1277.0,554.0" fill="none" stroke="#fb7185" stroke-width="1.3"/>
+<polygon points="1277.0,546.0 1280.6,554.0 1273.4,554.0" fill="#fb7185"/>
+<text x="1216" y="620" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.3" fill="#e2e8f0" text-anchor="start">Drain (pin 2, tab) = LED_N → J2.2 (LED−)</text>
+<text x="1216" y="636" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.3" fill="#e2e8f0" text-anchor="start">Source (pin 3) → In1.Cu GND plane</text>
+<text x="1216" y="652" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.3" fill="#94a3b8" text-anchor="start">Tab is the drain — do not ground a heatsink</text>
+<text x="1216" y="668" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.3" fill="#94a3b8" text-anchor="start">Vertical body: allow ≥22 mm headroom · no heatsink</text>
+<rect x="40" y="706" width="1520" height="250" rx="12" fill="rgba(2,6,23,0.55)" stroke="#fb7185" stroke-width="1.2" stroke-dasharray="8,4"/>
+<text x="54" y="730" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="12.5" fill="#fb7185" text-anchor="start" font-weight="bold" letter-spacing="1.0">LED OUTPUT &amp; PROTECTION — low-side PWM loop</text>
+<rect x="56" y="750" width="76" height="44" rx="6" fill="#0f172a" stroke="#fbbf24" stroke-width="1.4"/>
+<rect x="56" y="750" width="76" height="44" rx="6" fill="rgba(120,53,15,0.30)" stroke="#fbbf24" stroke-width="0"/>
+<text x="64" y="766" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="11" fill="#fbbf24" text-anchor="start" font-weight="bold">+24V</text>
+<text x="64" y="778.4" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8.4" fill="#e2e8f0" text-anchor="start">In2.Cu plane</text>
+<path d="M132,772 L160.0,772.0" fill="none" stroke="#fbbf24" stroke-width="1.6"/>
+<polygon points="168.0,772.0 160.0,775.6 160.0,768.4" fill="#fbbf24"/>
+<rect x="168" y="744" width="128" height="56" rx="6" fill="#0f172a" stroke="#fb7185" stroke-width="1.4"/>
+<rect x="168" y="744" width="128" height="56" rx="6" fill="rgba(136,19,55,0.30)" stroke="#fb7185" stroke-width="0"/>
+<text x="176" y="759.5" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="10.5" fill="#fb7185" text-anchor="start" font-weight="bold">J2.1 · LED+</text>
+<text x="176" y="772.1" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8.6" fill="#e2e8f0" text-anchor="start">KF301-2P out</text>
+<path d="M296,772 L328.0,772.0" fill="none" stroke="#fb7185" stroke-width="1.6"/>
+<polygon points="336.0,772.0 328.0,775.6 328.0,768.4" fill="#fb7185"/>
+<rect x="336" y="734" width="224" height="76" rx="6" fill="#0f172a" stroke="#fb7185" stroke-width="1.4"/>
+<rect x="336" y="734" width="224" height="76" rx="6" fill="rgba(136,19,55,0.30)" stroke="#fb7185" stroke-width="0"/>
+<text x="344" y="750" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="11" fill="#fb7185" text-anchor="start" font-weight="bold">LED PANEL (off-board)</text>
+<text x="344" y="763" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9" fill="#e2e8f0" text-anchor="start">SENCHIKER 20 W · 24 V DC</text>
+<text x="344" y="775" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9" fill="#e2e8f0" text-anchor="start">0.665 A at full brightness</text>
+<path d="M560,772 L588.0,772.0" fill="none" stroke="#fb7185" stroke-width="1.6"/>
+<polygon points="596.0,772.0 588.0,775.6 588.0,768.4" fill="#fb7185"/>
+<rect x="596" y="744" width="132" height="56" rx="6" fill="#0f172a" stroke="#fb7185" stroke-width="1.4"/>
+<rect x="596" y="744" width="132" height="56" rx="6" fill="rgba(136,19,55,0.30)" stroke="#fb7185" stroke-width="0"/>
+<text x="604" y="759.5" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="10.5" fill="#fb7185" text-anchor="start" font-weight="bold">J2.2 · LED−</text>
+<text x="604" y="772.1" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8.6" fill="#e2e8f0" text-anchor="start">= LED_N</text>
+<path d="M728,772 L756.0,772.0" fill="none" stroke="#fb7185" stroke-width="1.6"/>
+<polygon points="764.0,772.0 756.0,775.6 756.0,768.4" fill="#fb7185"/>
+<rect x="764" y="744" width="210" height="56" rx="6" fill="#0f172a" stroke="#fb7185" stroke-width="1.4"/>
+<rect x="764" y="744" width="210" height="56" rx="6" fill="rgba(136,19,55,0.30)" stroke="#fb7185" stroke-width="0"/>
+<text x="770" y="758.8" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.8" fill="#fb7185" text-anchor="start" font-weight="bold">Q1 · D (pin 2 / tab) → S (pin 3)</text>
+<text x="770" y="771.4" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8.6" fill="#e2e8f0" text-anchor="start">drain = LED_N · source → GND</text>
+<text x="996" y="760" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.5" fill="#94a3b8" text-anchor="start">Across the loop (protection):</text>
+<rect x="996" y="770" width="190" height="56" rx="6" fill="#0f172a" stroke="#fb7185" stroke-width="1.4"/>
+<rect x="996" y="770" width="190" height="56" rx="6" fill="rgba(136,19,55,0.30)" stroke="#fb7185" stroke-width="0"/>
+<text x="1002" y="784.8" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.8" fill="#fb7185" text-anchor="start" font-weight="bold">D2 · SS34 flyback</text>
+<text x="1002" y="797.1999999999999" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8.4" fill="#e2e8f0" text-anchor="start">A = LED_N · K = +24V</text>
+<rect x="1196" y="770" width="160" height="56" rx="6" fill="#0f172a" stroke="#fb7185" stroke-width="1.4"/>
+<rect x="1196" y="770" width="160" height="56" rx="6" fill="rgba(136,19,55,0.30)" stroke="#fb7185" stroke-width="0"/>
+<text x="1202" y="784.8" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.8" fill="#fb7185" text-anchor="start" font-weight="bold">C6 · 470 µF 35 V</text>
+<text x="1202" y="797.1999999999999" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8.4" fill="#e2e8f0" text-anchor="start">+24V ↔ GND bulk</text>
+<rect x="1366" y="770" width="176" height="56" rx="6" fill="#0f172a" stroke="#fb7185" stroke-width="1.4"/>
+<rect x="1366" y="770" width="176" height="56" rx="6" fill="rgba(136,19,55,0.30)" stroke="#fb7185" stroke-width="0"/>
+<text x="1372" y="784.8" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.8" fill="#fb7185" text-anchor="start" font-weight="bold">C7 · 1 µF 50 V</text>
+<text x="1372" y="797.1999999999999" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8.4" fill="#e2e8f0" text-anchor="start">LED stage +24V↔GND</text>
+<rect x="56" y="846" width="300" height="46" rx="6" fill="#0f172a" stroke="#fb7185" stroke-width="1.4"/>
+<rect x="56" y="846" width="300" height="46" rx="6" fill="rgba(136,19,55,0.30)" stroke="#fb7185" stroke-width="0"/>
+<text x="62" y="860.6" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.6" fill="#fb7185" text-anchor="start" font-weight="bold">R4 10 Ω + C9 1 nF  (DNP)</text>
+<text x="62" y="872.8000000000001" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8.2" fill="#e2e8f0" text-anchor="start">snubber LED_N → GND · fit only if drain rings</text>
+<text x="380" y="862" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.3" fill="#e2e8f0" text-anchor="start">Dimming: low-side PWM at 24.87 kHz (ESPHome LEDC, 10-bit) · full = steady DC 23.92 V ·</text>
+<text x="380" y="878" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.3" fill="#94a3b8" text-anchor="start">dimmed = switching 16.7–23.9 V · stock levels: 100 / 79.6 / 59.7 / 39.8 / 20.0 % duty</text>
+<text x="996" y="856" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.3" fill="#e2e8f0" text-anchor="start">Loop: +24V → J2.1 → LED panel → J2.2 → Q1 drain → Q1 source → GND plane</text>
+<text x="996" y="872" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.3" fill="#94a3b8" text-anchor="start">ESP32 measures nothing back: open-loop PWM (no current sense on rev 5)</text>
+<text x="56" y="918" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.3" fill="#94a3b8" text-anchor="start">Stock box&#x27;s five brightness steps map to GPIO4 duty 100 / 79.6 / 59.7 / 39.8 / 20.0 % (pin 12, stock IC) → calibrate in ESPHome</text>
+<text x="56" y="934" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.3" fill="#94a3b8" text-anchor="start">LED current at those steps: 0.6648 / 0.5468 / 0.4085 / 0.2735 / 0.1432 A (OWON XDM1241, series with LED+)</text>
+<rect x="40" y="980" width="740" height="176" rx="12" fill="rgba(2,6,23,0.55)" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="8,4"/>
+<text x="54" y="1004" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="12.5" fill="#94a3b8" text-anchor="start" font-weight="bold" letter-spacing="1.0">BOARD &amp; STACK-UP</text>
+<text x="56" y="1022" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.6" fill="#e2e8f0" text-anchor="start">4 layers · 1.6 mm · 84 × 42 mm · 1 oz Cu · HASL · 46 footprints · 29 nets</text>
+<text x="56" y="1040" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.3" fill="#e2e8f0" text-anchor="start">F.Cu   — components, power + signal routing (VIN / LED_N 1.0 mm, buck 0.8 mm)</text>
+<text x="56" y="1056" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.3" fill="#e2e8f0" text-anchor="start">In1.Cu — solid /GND plane (2895 mm²)</text>
+<text x="56" y="1072" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.3" fill="#e2e8f0" text-anchor="start">In2.Cu — solid /+24V plane (2878 mm²)</text>
+<text x="56" y="1088" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.3" fill="#e2e8f0" text-anchor="start">B.Cu   — cross-under signals + FB return</text>
+<text x="56" y="1112" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.1" fill="#94a3b8" text-anchor="start">4× M3 NPTH (3.2 mm) at (4,4) (80,4) (4,38) (80,38) · 7×7 mm pour keep-outs</text>
+<text x="56" y="1128" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.1" fill="#94a3b8" text-anchor="start">J1 left edge, wire entry left · J2 right edge · SuperMini USB-C top edge</text>
+<text x="56" y="1144" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.1" fill="#94a3b8" text-anchor="start">Q1 vertical TO-220 ~19–20 mm above board → ≥22 mm enclosure headroom</text>
+<rect x="800" y="980" width="760" height="176" rx="12" fill="rgba(2,6,23,0.55)" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="8,4"/>
+<text x="814" y="1004" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="12.5" fill="#94a3b8" text-anchor="start" font-weight="bold" letter-spacing="1.0">TEST POINTS, CONNECTORS &amp; POWER-UP</text>
+<text x="816" y="1022" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.4" fill="#e2e8f0" text-anchor="start">TP1 +24V · TP2 +5V_MODULE · TP3 +3V3 · TP4 GATE · TP5 GND · TP6 LED_N · TP7 5V_BUCK</text>
+<text x="816" y="1038" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.4" fill="#94a3b8" text-anchor="start">J1 24 V in · J2 LED out · J3/J4 SuperMini socket · J5 1×6 expansion · J6 5 V jumper</text>
+<text x="816" y="1058" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.4" fill="#e2e8f0" text-anchor="start">Power-up with J6 open: TP1 24 V · TP7 5 V · U2 VDD 5 V · TP4 ≈ 0 V</text>
+<text x="816" y="1074" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.2" fill="#94a3b8" text-anchor="start">(+3V3 and XREF stay 0 V — module unpowered). Power off, fit J6, then check:</text>
+<text x="816" y="1090" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.4" fill="#e2e8f0" text-anchor="start">TP2 5 V · TP3 3.3 V · U2 XREF 3.3 V · then panel on: TP4 0–5 V square wave</text>
+<text x="816" y="1112" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.2" fill="#94a3b8" text-anchor="start">Remove J6 before USB-C to the C3 — the module has no supply OR-ing</text>
+<text x="816" y="1128" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.2" fill="#94a3b8" text-anchor="start">Tested? No — rev 5 fab outputs ready, bench checks before ordering/powering</text>
+<text x="816" y="1144" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.2" fill="#94a3b8" text-anchor="start">Fab: 4-layer Gerbers (In1/In2), 81 PTH + 4 NPTH drills, BOM, pos, schematic PDF</text>
+<text x="40" y="1188" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8.5" fill="#64748b" text-anchor="start">plantlight_controller · rev 5 (2026-12-25) · source: pcb/README.md · block diagram generated from the rev-5 schematic/BOM</text>
+</svg>

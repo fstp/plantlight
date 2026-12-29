@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+.pio/
+*.elf
+*.bin
+.DS_Store
+enclosure/*.stl
+*.FCBak
+pcb/plantlight_controller/.history/
+pcb/plantlight_controller/jlcpcb/
+secrets.yaml
+.esphome/

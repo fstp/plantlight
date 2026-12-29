@@ -1,0 +1,83 @@
+* Plant-light controller rev 6 — complete 24 V -> 5 V buck + module rail
+* Behavioural LM2596 (150 kHz, no soft-start, cycle-by-cycle 4.8 A current limit),
+* saturating 68 uH L1, SS34 D1, 220 uF C3 (ESR swept in run_sims.py), D3/C5/C8 module rail.
+* Load: ESP32-C3 module idle 0.08 A with a 0.5 A burst lasting 5 ms (6-11 ms), then idle
+* to 16 ms. The burst is long enough for the input bank and loop to settle before the
+* heavy-load window (10-11 ms) is measured.
+.include models/plantlight_models.lib
+.param RSRC=0.3
+Vad vadapt 0 PWL(0 0 50u 24)
+Lsrc vadapt vin_src 1u
+Rsrc vin_src vin_f {RSRC}
+Rfuse vin_f vin_f2 0.05
+D5 vin_f2 v24 D_SS34
+D6 0 v24 D_TVS26A
+* input bulk: C1 100uF 50V Econd/TOPAZ 240 mOhm; C6 470uF 50V TOPAZ 78 mOhm
+C1 v24 n_c1 100u
+Rc1 n_c1 0 0.24
+C6 v24 n_c6 470u
+Rc6 n_c6 0 0.078
+C2 v24 0 100n
+C7 v24 0 1u
+* buck IC + power stage
+XU1 v24 sw 0 fb 0 LM2596_5P0_BEH params: ILIM=4.8
+Efb fb 0 v5buck 0 1
+* L1: saturating 68 uH (DCR 0.315 included); 0 V sense source for i(Vsense_l1)
+X_L1 sw n_l1s LIN_SAT params: L0=68u I1=1.0 LSAT=10u RDC=0.315
+Vsense_l1 n_l1s v5buck 0
+Vd1 0 d1n 0
+D1 d1n sw D_SS34
+* output caps: C3 220uF 16V (CX KM227M016F12T35VH2FP0, ESR swept), C4/C10 100n, C11 1u
+Vc3s v5buck c3top 0
+C3 c3top n_c3 220u
+Rc3 n_c3 0 0.10
+C4 v5buck 0 100n
+C10 v5buck 0 100n
+C11 v5buck 0 1u
+* D3 SS34 to +5V_MOD (anode +5V_BUCK, cathode +5V_MOD), C5, J6 fitted, C8
+D3 v5buck v5mod D_SS34
+C5 v5mod 0 10u
+Rj6 v5mod v5module 0.01
+C8 v5module 0 10u
+* module load (ESP32-C3 SuperMini): idle + 5 ms 0.5 A burst
+Imod v5module 0 PWL(0 0.08 6m 0.08 6.0001m 0.5 11m 0.5 11.0001m 0.08 16m 0.08)
+* gate driver quiescent (not significant)
+Rpre v5buck 0 10k
+.tran 25n 16m uic
+.control
+run
+meas tran v5_avg avg v(v5buck) from=4m to=6m
+meas tran v5_start_max max v(v5buck) from=0 to=4m
+meas tran iin_avg avg i(Vad) from=4m to=6m
+meas tran iin_heavy_avg avg i(Vad) from=10m to=11m
+meas tran v24_0p1ms find v(v24) at=0.1m
+meas tran vin_steady_min min v(v24) from=2m to=6m
+meas tran v5_min min v(v5buck) from=4m to=6m
+meas tran v5_max max v(v5buck) from=4m to=6m
+meas tran v5_ripple pp v(v5buck) from=5.45m to=5.47m
+meas tran v5_step_min min v(v5buck) from=6m to=10m
+meas tran v5_step_max max v(v5buck) from=11m to=14m
+meas tran vmod_avg avg v(v5mod) from=4m to=6m
+meas tran vmod_light_min min v(v5module) from=4m to=6m
+meas tran vmod_heavy_min min v(v5module) from=10m to=11m
+meas tran vmod_heavy_avg avg v(v5module) from=10m to=11m
+meas tran il_avg avg i(Vsense_l1) from=4m to=6m
+meas tran v5_heavy_avg avg v(v5buck) from=10m to=11m
+meas tran v5_heavy_ripple pp v(v5buck) from=10.5m to=10.52m
+meas tran il_heavy_avg avg i(Vsense_l1) from=10m to=11m
+meas tran il_heavy_max max i(Vsense_l1) from=10m to=11m
+meas tran il_heavy_pp pp i(Vsense_l1) from=10.5m to=10.52m
+meas tran il_startup_max max i(Vsense_l1) from=0 to=4m
+meas tran i_c3_rms rms i(Vc3s) from=10.5m to=10.55m
+meas tran i_c3_peak max i(Vc3s) from=10.5m to=10.55m
+meas tran i_c3_min min i(Vc3s) from=10.5m to=10.55m
+meas tran i_d1_max max i(Vd1) from=0 to=4m
+meas tran i_d1_min min i(Vd1) from=0 to=4m
+meas tran i_d1_heavy_max max i(Vd1) from=10m to=11m
+meas tran i_d1_heavy_min min i(Vd1) from=10m to=11m
+meas tran vsw_max max v(sw) from=0 to=11m
+meas tran vsw_min min v(sw) from=0 to=11m
+print v5_avg v5_min v5_max v5_ripple v5_start_max v5_step_min v5_step_max v5_heavy_avg v5_heavy_ripple vmod_avg vmod_light_min vmod_heavy_min vmod_heavy_avg il_avg il_heavy_avg il_heavy_max il_heavy_pp il_startup_max iin_avg iin_heavy_avg i_c3_rms i_c3_peak i_c3_min vin_steady_min v24_0p1ms i_d1_max i_d1_min i_d1_heavy_max i_d1_heavy_min vsw_max vsw_min
+wrdata /tmp/buck_out.csv v(v5buck) v(v5mod) v(sw) i(Vsense_l1) v(v24)
+.endc
+.end
