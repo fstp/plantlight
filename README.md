@@ -63,17 +63,12 @@ Details, evidence and the level-label correction for the phase-1 captures are in
 - **Bench firmware** — [`firmware/pwm_sweep/`](firmware/pwm_sweep): PlatformIO Arduino PWM
   generator for scope tests without Home Assistant
 
-## Schematic and board layout (rev 6)
+## Schematic (rev 6)
 
 ![Controller schematic, rev 6](pcb/plantlight_controller/schematic.png)
 
 *Schematic (KiCad 10, rev 6): 24 V input and protection, LM2596S-5 buck, FAN3111E gate driver,
 IRLZ44N low-side switch, ESP32-C3 SuperMini sockets, test points.*
-
-![Controller PCB layout, rev 6](pcb/plantlight_controller/layout.png)
-
-*PCB layout, top view: red = front copper (F.Cu), blue = back copper (B.Cu), yellow =
-silkscreen. The full 4-layer stack also has two internal planes (GND and +24 V) not shown here.*
 
 ## Repository layout
 
@@ -160,9 +155,8 @@ IRLZ44N low-side switch for the LED panel. Status: **ERC 0/0, DRC 0 errors / 0 u
   `plantlight_controller-pos.csv` (hand-solder build; 0805, TO-220, TO-263 and through-hole)
 - Design notes, revision history, BOM with MPNs and the **bench checks required before
   powering**: [`pcb/README.md`](pcb/README.md)
-- Schematic and layout: [`schematic.png`](pcb/plantlight_controller/schematic.png),
-  [`layout.png`](pcb/plantlight_controller/layout.png) (see [above](#schematic-and-board-layout-rev-6);
-  PDFs in `fab/`)
+- Schematic: [`schematic.png`](pcb/plantlight_controller/schematic.png) (see [above](#schematic-rev-6);
+  PDF in `fab/`)
 
 Do not power the board before working through the bench checks in `pcb/README.md`, and never
 insert the ESP32-C3 module rotated 180° (it would put GPIO3 on +5 V, GPIO4 on GND and GPIO5 on
