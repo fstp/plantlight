@@ -15,7 +15,11 @@ small carrier board: 24 V → 5 V buck, gate driver, low-side MOSFET, socketed E
 then exposes the light to Home Assistant as `light.plant_light` with software brightness,
 fades and (later) schedules.
 
-![Controller PCB block diagram](pcb/block-diagram.png)
+![Working model of the plant-light dimmer: measured pin 12 path and inferred power stage](docs/circuit-working-model.png)
+
+*Working model of the stock circuit (Figure 4 of the PWM guide): the 24 V adapter feeds the
+control board; pin 12 outputs a 3.3 V, 24.87 kHz PWM whose duty is the brightness command; the
+dashed control path to the switching stage and the stage's internal topology are inferred.*
 
 ## Results at a glance
 
@@ -123,7 +127,10 @@ committed `summary.json` is the output of the current netlists. It calls the ngs
 named by `$NGSPICE` (the script's default is a local build path); set the variable to your
 own ngspice if different.
 
-### Regenerate the block diagram
+### Regenerate the PCB block diagram
+
+The README's circuit figure (`docs/circuit-working-model.png`) is extracted from the PWM guide.
+The older rev-5 PCB overview (`pcb/block-diagram.svg`/`.png`) can be rebuilt with:
 
 ```bash
 python3 pcb/block-diagram.py                      # writes pcb/block-diagram.svg
